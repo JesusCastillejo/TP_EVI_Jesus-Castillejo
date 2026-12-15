@@ -1,14 +1,4 @@
 
----
-
-## 3. `docs/bitacora.md`
-
-```markdown
-# Bitácora del proyecto (Máx. 1 carilla)
-
-- **Autoría:** Estudiante — EVI (TUTI–UTN).
-- **Herramienta / fuente:** Asistente de IA (conversación de guía paso a paso) y documentación de Docker Compose / PostgreSQL.
-
 ## Decisión 1: Esperar `service_healthy` en `db` antes de usar `api` y no exponer el puerto `5432` al host
 - **Consulta / fuente:** Configuración de `healthcheck` con `pg_isready` y `depends_on` con `condition: service_healthy` en `compose.yaml`, manteniendo `5432` solo en la red interna `backend_net`.
 - **Qué acepté / descarté y por qué:** Acepté `service_healthy` porque `depends_on` simple solo espera que el contenedor arranque, no que PostgreSQL esté listo para aceptar conexiones; descarté publicar `5432` al host porque la API se comunica por `backend_net` y no necesito exponer la base al sistema anfitrión.
