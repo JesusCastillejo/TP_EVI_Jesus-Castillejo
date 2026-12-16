@@ -1,14 +1,10 @@
 
----
-
 ## 2. `docs/arquitectura.md`
 
-```markdown
 # Arquitectura del proyecto
 
 ## Diagrama de componentes y red
 
-```text
 [Cliente / PowerShell / curl]
           │
           │ HTTP (puerto publicado 8000 -> 8000/tcp)
